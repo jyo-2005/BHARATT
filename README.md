@@ -30,13 +30,18 @@ BHARATT is a voice-first assistant designed to simplify daily operations for Ind
 
 ## Project Structure
 
-- frontend/ – React application
-- backend/ – FastAPI application
-- docker-compose.yml – Docker configuration
+```text
+BHARATT/
+├── frontend/
+├── backend/
+├── docker-compose.yml
+├── .gitignore
+└── README.md
+```
 
 ## Run Using Docker
 
-Make sure Docker Desktop is running.
+Make sure Docker Desktop is installed and running.
 
 From the project root, execute:
 
@@ -49,12 +54,24 @@ Open the application:
 - Frontend: http://localhost:3000
 - Backend: http://localhost:8000
 - API Documentation: http://localhost:8000/docs
+- Database Health: http://localhost:8000/api/db-health
+
+Docker Compose starts the frontend, backend and MySQL database.
 
 ## Environment Variables
 
 Docker Compose provides default development database credentials.
 
-For custom credentials, configure a root-level `.env` file using the variables in `backend/.env.example`.
+For custom Docker database credentials, create a `.env` file in the project root with:
+
+```env
+MYSQL_ROOT_PASSWORD=your_root_password
+DB_USER=bharatt_user
+DB_PASSWORD=your_database_password
+DB_NAME=bharatt_db
+```
+
+For local backend execution, refer to `backend/.env.example`.
 
 Never upload actual passwords or secrets to GitHub.
 
